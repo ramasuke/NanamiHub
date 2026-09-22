@@ -1,0 +1,18 @@
+<Window x:Class="NanamiHub.EnginePickerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="エンジンを変更" Width="460" SizeToContent="Height" ResizeMode="NoResize"
+        Background="{StaticResource WindowBrush}" WindowStartupLocation="CenterOwner"
+        FontFamily="Yu Gothic UI, Segoe UI" FontSize="13">
+    <StackPanel Margin="24">
+        <TextBlock Text="エンジンを変更" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8" />
+        <TextBlock x:Name="CurrentText" Foreground="{StaticResource SubTextBrush}" Margin="0,0,0,14" />
+        <ComboBox x:Name="EngineBox" DisplayMemberPath="Label" />
+        <TextBlock Text="EnginePath.props と ProjectInfo.json を書き換える。次のビルドから反映される"
+                   Foreground="{StaticResource SubTextBrush}" FontSize="11" TextWrapping="Wrap" Margin="0,8,0,0" />
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="キャンセル" IsCancel="True" />
+            <Button Content="変更" Style="{StaticResource AccentButton}" IsDefault="True" Click="OnOk" Margin="0" />
+        </StackPanel>
+    </StackPanel>
+</Window>

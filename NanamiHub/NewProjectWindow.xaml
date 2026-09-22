@@ -1,0 +1,31 @@
+<Window x:Class="NanamiHub.NewProjectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="新規プロジェクト" Width="560" SizeToContent="Height" ResizeMode="NoResize"
+        Background="{StaticResource WindowBrush}" WindowStartupLocation="CenterOwner"
+        FontFamily="Yu Gothic UI, Segoe UI" FontSize="13">
+    <StackPanel Margin="24">
+        <TextBlock Text="新規プロジェクト" FontSize="18" FontWeight="SemiBold" Margin="0,0,0,18" />
+
+        <TextBlock Text="プロジェクト名" FontWeight="SemiBold" />
+        <TextBox x:Name="NameBox" Margin="0,6,0,2" TextChanged="OnInputChanged" />
+        <TextBlock Text="英字か _ で始まる英数字と _ (vcxproj と exe の名前になる)" Foreground="{StaticResource SubTextBrush}" FontSize="11" />
+
+        <TextBlock Text="保存先" FontWeight="SemiBold" Margin="0,16,0,0" />
+        <DockPanel Margin="0,6,0,2">
+            <Button DockPanel.Dock="Right" Content="参照..." Click="OnBrowse" Margin="8,0,0,0" />
+            <TextBox x:Name="LocationBox" TextChanged="OnInputChanged" />
+        </DockPanel>
+        <TextBlock x:Name="TargetText" Foreground="{StaticResource SubTextBrush}" FontSize="11" TextTrimming="CharacterEllipsis" />
+
+        <TextBlock Text="エンジン" FontWeight="SemiBold" Margin="0,16,0,0" />
+        <ComboBox x:Name="EngineBox" Margin="0,6,0,0" DisplayMemberPath="Label" SelectionChanged="OnInputChanged" />
+
+        <TextBlock x:Name="ErrorText" Foreground="{StaticResource DangerBrush}" Margin="0,14,0,0" TextWrapping="Wrap" />
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+            <Button Content="キャンセル" IsCancel="True" />
+            <Button x:Name="CreateButton" Content="作成" Style="{StaticResource AccentButton}" IsDefault="True" Click="OnCreate" Margin="0" />
+        </StackPanel>
+    </StackPanel>
+</Window>
